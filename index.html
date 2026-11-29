@@ -9,12 +9,12 @@
         :root {
             --bg-dark: #09080d;
             --bg-card: #13111c;
-            --crimson: #e6194b; /* Малиновый пиджак */
+            --crimson: #e6194b;
             --crimson-glow: rgba(230, 25, 75, 0.45);
-            --gold: #ffb800;    /* Цепи и кэш */
+            --gold: #ffb800;
             --silver: #d0d4e0;
             --bronze: #cd7f32;
-            --cyan: #00e5ff;    /* Неон VHS */
+            --cyan: #00e5ff;
             --text-main: #ffffff;
             --text-muted: #a8a4b8;
             --border: rgba(255, 255, 255, 0.09);
@@ -42,7 +42,6 @@
             padding: 0 20px;
         }
 
-        /* Top Bar */
         .topbar {
             display: flex;
             justify-content: space-between;
@@ -86,7 +85,6 @@
             background: rgba(0, 229, 255, 0.15);
         }
 
-        /* Hero Section */
         header {
             padding: 60px 0 50px;
             text-align: center;
@@ -168,7 +166,6 @@
             box-shadow: 0 15px 40px rgba(230, 25, 75, 0.65);
         }
 
-        /* Info Grid */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -202,7 +199,6 @@
             color: var(--gold);
         }
 
-        /* Section Titles */
         .block-section {
             margin-bottom: 50px;
         }
@@ -217,7 +213,6 @@
             gap: 10px;
         }
 
-        /* Dresscode & Timing */
         .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -280,7 +275,6 @@
             font-weight: 700;
         }
 
-        /* Gear / Checklist Section */
         .gear-box {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -338,7 +332,6 @@
             flex-shrink: 0;
         }
 
-        /* Rules Cards */
         .rules-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -364,7 +357,6 @@
             color: var(--text-muted);
         }
 
-        /* Prizes Section */
         .prizes-podium {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -372,3 +364,12 @@
             margin-bottom: 16px;
         }
 
+        @media (max-width: 680px) {
+            .prizes-podium { grid-template-columns: 1fr; }
+        }
+
+        .prize-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
