@@ -1,211 +1,103 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AUTO TOYS MEETS — Авто-квест «Код 23:59:59: Ошибка 2000-х»</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #09080d;
-            --bg-card: #13111c;
-            --crimson: #e6194b;
-            --crimson-glow: rgba(230, 25, 75, 0.45);
-            --gold: #ffb800;
-            --silver: #d0d4e0;
-            --bronze: #cd7f32;
-            --cyan: #00e5ff;
-            --text-main: #ffffff;
-            --text-muted: #a8a4b8;
-            --border: rgba(255, 255, 255, 0.09);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            background-image: radial-gradient(circle at 15% 10%, rgba(230, 25, 75, 0.14) 0%, transparent 45%), radial-gradient(circle at 85% 60%, rgba(0, 229, 255, 0.08) 0%, transparent 45%);
-        }
-        .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
-        .club-brand { font-weight: 900; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: #fff; display: flex; align-items: center; gap: 10px; }
-        .club-brand span { background: var(--crimson); padding: 3px 8px; border-radius: 4px; font-size: 12px; }
-        .tg-link { color: var(--cyan); text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid rgba(0, 229, 255, 0.35); padding: 8px 16px; border-radius: 50px; transition: 0.2s; }
-        .tg-link:hover { background: rgba(0, 229, 255, 0.15); }
-        header { padding: 60px 0 50px; text-align: center; }
-        .vhs-clock { font-family: 'Orbitron', sans-serif; display: inline-block; font-size: clamp(28px, 5vw, 44px); font-weight: 900; color: var(--crimson); background: rgba(230, 25, 75, 0.1); border: 1px solid var(--crimson); padding: 8px 24px; border-radius: 10px; letter-spacing: 4px; text-shadow: 0 0 20px var(--crimson-glow); margin-bottom: 20px; animation: glitchBlink 3s infinite; }
-        @keyframes glitchBlink { 0%, 96%, 100% { opacity: 1; } 97% { opacity: 0.4; } 98% { opacity: 1; } 99% { opacity: 0.2; } }
-        .quest-type { font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-        h1 { font-size: clamp(30px, 5.5vw, 52px); font-weight: 900; text-transform: uppercase; line-height: 1.15; margin-bottom: 20px; }
-        .legend-box { background: var(--bg-card); border-left: 4px solid var(--crimson); border-radius: 12px; padding: 24px 28px; max-width: 760px; margin: 0 auto 32px; text-align: left; color: #e4e2ec; font-size: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
-        .legend-box p + p { margin-top: 12px; }
-        .btn-scroll { display: inline-block; background: var(--crimson); color: #fff; text-decoration: none; font-weight: 800; padding: 18px 40px; border-radius: 10px; text-transform: uppercase; letter-spacing: 1.2px; box-shadow: 0 10px 30px var(--crimson-glow); transition: 0.2s; }
-        .btn-scroll:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(230, 25, 75, 0.65); }
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 30px 0 50px; }
-        .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-        .info-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-        .info-value { font-size: 19px; font-weight: 800; color: #fff; }
-        .info-value.highlight { color: var(--gold); }
-        .block-section { margin-bottom: 50px; }
-        .block-title { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
-        .panel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-        .panel-card h3 { font-size: 17px; font-weight: 800; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-        .timing-list { list-style: none; }
-        .timing-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; gap: 12px; }
-        .timing-list li:last-child { border-bottom: none; }
-        .timing-time { font-weight: 800; color: var(--cyan); white-space: nowrap; }
-        .tg-notice { margin-top: 16px; padding: 12px 14px; background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 10px; font-size: 13px; }
-        .tg-notice a { color: var(--cyan); font-weight: 700; }
-        .gear-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-        .gear-mandatory { background: rgba(255, 184, 0, 0.1); border-left: 4px solid var(--gold); padding: 14px 18px; border-radius: 8px; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 20px; line-height: 1.6; }
-        .gear-mandatory span.label-top { color: var(--gold); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; display: block; margin-bottom: 6px; }
-        .gear-mandatory a { color: var(--cyan); text-decoration: underline; }
-        .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-        .gear-item { background: #0d0b14; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: #e4e2ec; }
-        .gear-icon { font-size: 22px; flex-shrink: 0; }
-        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-        .rule-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-        .rule-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #fff; }
-        .rule-card p { font-size: 14px; color: var(--text-muted); }
-        .prizes-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
-        @media (max-width: 680px) { .prizes-podium { grid-template-columns: 1fr; } }
-        .prize-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; position: relative; }
-        .prize-card.place-1 { border-color: rgba(255, 184, 0, 0.55); background: linear-gradient(180deg, rgba(255, 184, 0, 0.1) 0%, var(--bg-card) 100%); }
-        .prize-card.place-2 { border-color: rgba(208, 212, 224, 0.35); }
-        .prize-card.place-3 { border-color: rgba(205, 127, 50, 0.35); }
-        .prize-medal { font-size: 32px; margin-bottom: 8px; }
-        .prize-place { font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px; }
-        .place-1 .prize-place { color: var(--gold); }
-        .place-2 .prize-place { color: var(--silver); }
-        .place-3 .prize-place { color: var(--bronze); }
-        .prize-sub { font-size: 13px; color: var(--text-muted); }
-        .special-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 680px) { .special-prizes { grid-template-columns: 1fr; } }
-        .special-card { background: var(--bg-card); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 16px; padding: 22px 24px; display: flex; align-items: center; gap: 16px; }
-        .special-icon { font-size: 30px; flex-shrink: 0; }
-        .special-info h4 { font-size: 15px; font-weight: 800; color: var(--cyan); text-transform: uppercase; margin-bottom: 4px; }
-        .special-info p { font-size: 13px; color: #dfdce8; }
-        .forbidden-box { background: rgba(230, 25, 75, 0.06); border: 1px solid rgba(230, 25, 75, 0.35); border-radius: 16px; padding: 28px; }
-        .forbidden-box h3 { color: var(--crimson); font-size: 20px; font-weight: 900; text-transform: uppercase; margin-bottom: 18px; }
-        .forbidden-list { list-style: none; display: grid; gap: 14px; }
-        .forbidden-list li { font-size: 14px; color: #dfdce8; padding-left: 14px; border-left: 2px solid var(--crimson); }
-        .forbidden-list li strong { color: #fff; }
-        .form-wrapper { background: var(--bg-card); border: 1px solid rgba(230, 25, 75, 0.4); border-radius: 20px; padding: 40px; margin: 50px 0 40px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65); }
-        .form-title { font-size: 28px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
-        .form-desc { color: var(--text-muted); margin-bottom: 28px; font-size: 14px; }
-        .section-divider { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin: 26px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } .form-wrapper { padding: 24px; } }
-        .form-group { margin-bottom: 16px; }
-        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #e2dfec; }
-        label span.req { color: var(--crimson); }
-        input[type="text"] { width: 100%; background: #09080d; border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; padding: 14px 16px; border-radius: 10px; font-size: 15px; outline: none; transition: 0.2s; }
-        input[type="text"]:focus { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(230, 25, 75, 0.2); }
-        .player-item { display: flex; gap: 10px; margin-bottom: 12px; }
-        .btn-remove { background: rgba(230, 25, 75, 0.15); color: var(--crimson); border: 1px solid rgba(230, 25, 75, 0.35); border-radius: 10px; padding: 0 16px; cursor: pointer; font-weight: 800; }
-        .btn-add-player { background: rgba(0, 229, 255, 0.08); color: var(--cyan); border: 1px dashed var(--cyan); padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 4px; transition: 0.2s; }
-        .btn-add-player:hover { background: rgba(0, 229, 255, 0.16); }
-        .tg-confirm-box { margin-top: 24px; padding: 16px 18px; background: rgba(0, 229, 255, 0.07); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 12px; display: flex; align-items: flex-start; gap: 12px; }
-        .tg-confirm-box input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--crimson); cursor: pointer; flex-shrink: 0; }
-        .tg-confirm-box label { margin-bottom: 0; font-size: 14px; line-height: 1.5; cursor: pointer; color: #fff; }
-        .tg-confirm-box a { color: var(--cyan); font-weight: 700; text-decoration: underline; }
-        .btn-submit { width: 100%; background: var(--crimson); color: #fff; border: none; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; margin-top: 20px; box-shadow: 0 10px 25px var(--crimson-glow); transition: 0.2s; }
-        .btn-submit:hover { background: #ff1f57; }
-        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-        .success-box { display: none; text-align: center; padding: 32px; background: rgba(0, 229, 255, 0.08); border: 1px solid var(--cyan); border-radius: 14px; margin-top: 20px; }
-        footer { text-align: center; padding: 30px 0 50px; color: var(--text-muted); font-size: 14px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTO TOYS MEETS — Код 23:59:59</title>
+<style>
+body { background:#09080d; color:#fff; font-family:sans-serif; line-height:1.5; margin:0; padding:20px; }
+.wrap { max-width:800px; margin:0 auto; }
+.top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #222; padding-bottom:15px; margin-bottom:30px; }
+.clock { font-size:36px; font-weight:900; color:#e6194b; border:2px solid #e6194b; display:inline-block; padding:5px 20px; border-radius:8px; }
+h1 { font-size:32px; text-transform:uppercase; margin:15px 0; }
+.card { background:#13111c; border:1px solid #252236; border-radius:12px; padding:20px; margin-bottom:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:20px; }
+.btn { display:inline-block; background:#e6194b; color:#fff; text-decoration:none; font-weight:bold; padding:15px 30px; border-radius:8px; text-transform:uppercase; border:none; cursor:pointer; width:100%; font-size:16px; }
+.btn-add { background:transparent; border:1px dashed #00e5ff; color:#00e5ff; padding:10px; border-radius:8px; width:100%; cursor:pointer; margin-bottom:15px; font-weight:bold; }
+input[type="text"] { width:100%; padding:12px; margin-bottom:12px; background:#09080d; border:1px solid #333; color:#fff; border-radius:8px; box-sizing:border-box; font-size:15px; }
+label { display:block; font-size:13px; color:#aaa; margin-bottom:5px; }
+h2 { color:#ffb800; text-transform:uppercase; font-size:20px; margin-bottom:15px; }
+a { color:#00e5ff; }
+</style>
 </head>
 <body>
-<script>const SITE_CONFIG = { organizerEmail: "autotoysmeets@gmail.com" };</script>
-<div class="container">
-    <div class="topbar">
-        <div class="club-brand">AUTO TOYS MEETS <span>A.T.M</span></div>
-        <a href="https://t.me/AutoToysMeets" target="_blank" class="tg-link">Telegram-канал клуба ↗</a>
-    </div>
-    <header>
-        <div class="vhs-clock">23:59:59</div>
-        <div class="quest-type">АВТО-КВЕСТ</div>
-        <h1>Код 23:59:59: Ошибка 2000-х</h1>
-        <div class="legend-box">
-            <p>📼 <strong>В городе сработал временной баг.</strong> Кто-то из теневых авторитетов решил, что эпоха 2000-х, кожанок и малиновых пиджаков должна длиться вечно... и разобрал Главные часы города.</p>
-            <p>Время застыло на отметке: <strong>23:59:59</strong>. Новый год не наступит, пока механизм не соберут. Ваша задача — выяснить, кто за этим стоит, найти все детали и перезапустить время!</p>
-        </div>
-        <a href="#register" class="btn-scroll">Зарегистрировать бригаду</a>
-    </header>
-    <section class="info-grid">
-        <div class="info-card"><div class="info-label">Дата операции</div><div class="info-value">25 декабря 2026</div></div>
-        <div class="info-card"><div class="info-label">Локация</div><div class="info-value">ЮЗАО</div></div>
-        <div class="info-card"><div class="info-label">Состав экипажа</div><div class="info-value">от 2 до 5 бандитов</div></div>
-        <div class="info-card"><div class="info-label">Участие</div><div class="info-value highlight">Бесплатное</div></div>
-    </section>
-    <section class="block-section two-col">
-        <div class="panel-card">
-            <h3>🕶️ Дресс-код (90-е / 00-е)</h3>
-            <p style="font-size: 14px; color: #dfdce8; margin-bottom: 14px;">Кожанки, малиновые пиджаки, спортивки, дублёнки, барсетки и цепи. Одеваемся стильно, чтобы сойти за «своих» на районе!</p>
-            <div class="tg-notice">📍 Место старта отправим на днях в наш Telegram-канал: <a href="https://t.me/AutoToysMeets" target="_blank">https://t.me/AutoToysMeets</a></div>
-        </div>
-        <div class="panel-card">
-            <h3>⏱️ Тайминг операции</h3>
-            <ul class="timing-list">
-                <li><span>Сбор и регистрация</span><span class="timing-time">19:00 – 20:00</span></li>
-                <li><span>Брифинг и выдача стартового капитала</span><span class="timing-time">20:05 – 20:20</span></li>
-                <li><span>СТАРТ ИГРЫ</span><span class="timing-time" style="color: var(--crimson);">в 20:25</span></li>
-            </ul>
-        </div>
-    </section>
-    <section class="block-section">
-        <h2 class="block-title">🎒 Что взять с собой</h2>
-        <div class="gear-box">
-            <div class="gear-mandatory">
-                <span class="label-top">Обязательные требования</span>
-                • Наличие исправного автомобиля и команда 2–5 человек.<br>
-                • Подписка на наш Telegram-канал: <a href="https://t.me/AutoToysMeets" target="_blank">https://t.me/AutoToysMeets</a>
-            </div>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">Также советуем иметь при себе:</p>
-            <div class="gear-grid">
-                <div class="gear-item"><span class="gear-icon">🧭</span><span>Навигатор (подойдёт приложение Яндекс.Карты)</span></div>
-                <div class="gear-item"><span class="gear-icon">🔦</span><span>Фонарики на каждого человека</span></div>
-                <div class="gear-item"><span class="gear-icon">📓</span><span>Записную книжку и ручку</span></div>
-                <div class="gear-item"><span class="gear-icon">🔋</span><span>Павербанк</span></div>
-            </div>
-        </div>
-    </section>
-    <section class="block-section">
-        <h2 class="block-title">Правила игры</h2>
-        <div class="rules-grid">
-            <div class="rule-card"><h4>💵 Кэш решает всё</h4><p>В этой игре побеждает не тот, кто быстрее ездит, а тот, кто окажется умнее и хитрее. Ваша цель — привезти на финиш в своей барсетке как можно больше баксов! Зарабатывайте кэш, решайте вопросы с «местными», торгуйтесь и ищите выгоду везде.</p></div>
-            <div class="rule-card"><h4>📸 Вы — главные герои</h4><p>Готовьтесь к тому, что вам придётся сниматься самим! Вся команда (ваш экипаж) будет участвовать в сумасшедших, стильных и очень смешных фото- и видео-миссиях. Стеснение оставляем дома, сегодня вы — звезды своего боевика.</p></div>
-            <div class="rule-card"><h4>🔍 Охота за вещдоками</h4><p>На вашем пути будут попадаться артефакты и вещи грабителей. Это не мусор! Берегите их как зеницу ока. Команда, которая соберет самую внушительную коллекцию вещдоков, заберет отдельный приз!</p></div>
-        </div>
-    </section>
-    <section class="block-section">
-        <h2 class="block-title">🏆 Призы и номинации</h2>
-        <div class="prizes-podium">
-            <div class="prize-card place-1"><div class="prize-medal">🥇</div><div class="prize-place">1 место</div><div class="prize-sub">Главный приз победителю операции</div></div>
-            <div class="prize-card place-2"><div class="prize-medal">🥈</div><div class="prize-place">2 место</div><div class="prize-sub">Приз серебряным призёрам квеста</div></div>
-            <div class="prize-card place-3"><div class="prize-medal">🥉</div><div class="prize-place">3 место</div><div class="prize-sub">Приз бронзовым призёрам квеста</div></div>
-        </div>
-        <div class="special-prizes">
-            <div class="special-card"><div class="special-icon">🔍</div><div class="special-info"><h4>За лучшую коллекцию вещдоков</h4><p>Отдельный приз бригаде, которая соберёт больше всего артефактов на маршруте.</p></div></div>
-            <div class="special-card"><div class="special-icon">🕶️</div><div class="special-info"><h4>За лучший образ</h4><p>Спецнаграда самому стильному экипажу в духе лихих 90-х и 2000-х.</p></div></div>
-        </div>
-    </section>
-    <section class="block-section">
-        <div class="forbidden-box">
-            <h3>⛔️ Что категорически запрещено</h3>
-            <ul class="forbidden-list">
-                <li><strong>ПДД — это закон:</strong> Мы играем в суровые нулевые, но на дорогах ведем себя как законопослушные граждане. Любое серьезное нарушение ПДД (проезд на красный, «встречка», опасное маневрирование) — мгновенное снятие с квеста. Нам нужны живые победители.</li>
-                <li><strong>Никакого хамства:</strong> Уважение — база. Нельзя хамить другим экипажам, прохожим и тем людям, с которыми вам предстоит «решать вопросы» на контрольных точках. Грубость или неадекватное поведение = мгновенный бан всей бригады.</li>
-                <li><strong>Запрет на «синюю» поездку:</strong> Никакого алкоголя за рулем и в салоне во время квеста. Мы здесь ради драйва, чистая голова и победа, а не ради проблем.</li>
-                <li><strong>Никакого вандализма:</strong> Запрещено портить городские объекты, чужие тачки или любые игровые реквизиты, которые вы найдете на маршруте. Всё, что мы делаем — это игра, а не настоящий криминал.</li>
-                <li><strong>Читерство и «крысятничество»:</strong> Нельзя использовать внешнюю группу поддержки (друзей на другой машине без регистрации). Нельзя сливать координаты и ответы другим командам (снимаем с игры оба экипажа). Запрещено подделывать фото/видео для бота — все миссии выполняются здесь, сейчас и в полном составе!</li>
-                <li><strong>Споры со «Смотрящими»:</strong> Не пытайтесь давить на организаторов или администраторов в боте. Решения главного штаба — окончательные и обжалованию не подлежат.</li>
-            </ul>
-        </div>
-    </section>        
+<div class="wrap">
+<div class="top"><b>AUTO TOYS MEETS | A.T.M</b> <a href="https://t.me" target="_blank">Telegram-канал ↗</a></div>
+<div style="text-align:center; margin-bottom:30px;">
+<div class="clock">23:59:59</div>
+<h1>Код 23:59:59: Ошибка 2000-х</h1>
+<p>📼 В городе сработал временной баг. Теневые авторитеты разобрали Главные часы города. Новый год не наступит, пока механизм не соберут!</p>
+</div>
+<div class="grid">
+<div class="card"><small>ДАТА</small><br><b>25 декабря 2026</b></div>
+<div class="card"><small>ЛОКАЦИЯ</small><br><b>ЮЗАО</b></div>
+<div class="card"><small>СОСТАВ</small><br><b>2–5 бандитов</b></div>
+<div class="card"><small>УЧАСТИЕ</small><br><b style="color:#ffb800;">Бесплатное</b></div>
+</div>
+<div class="card">
+<h2>🕶️ Дресс-код и Тайминг</h2>
+<p><b>Дресс-код (90-е / 00-е):</b> Кожанки, малиновые пиджаки, спортивки, дублёнки, барсетки и цепи.</p>
+<p><b>Тайминг:</b> Сбор 19:00–20:00 | Брифинг 20:05–20:20 | <b style="color:#e6194b;">СТАРТ в 20:25</b></p>
+<p>📍 Место старта отправим в канал: <a href="https://t.me" target="_blank">t.me/AutoToysMeets</a></p>
+</div>
+
+<div class="card">
+<h2>🎒 Что взять с собой</h2>
+<p><b>Обязательно:</b> Исправный автомобиль, команда 2–5 человек и подписка на <a href="https://t.me" target="_blank">наш Telegram</a>.</p>
+<p><b>Советуем взять:</b> Яндекс.Карты, фонарики на каждого, блокнот с ручкой и павербанк.</p>
+</div>
+
+<div class="card">
+<h2>💵 Правила и Призы 🏆</h2>
+<p><b>Правила:</b> Кэш решает всё (зарабатывайте баксы на точках), фото/видео-миссии всем экипажем и охота за вещдоками.</p>
+<p><b>Призы:</b> 🥇 1 место | 🥈 2 место | 🥉 3 место + спецпризы за <b>лучшую коллекцию вещдоков</b> и <b>лучший образ</b>.</p>
+<p style="color:#ff6b8b;"><b>⛔️ Запрещено:</b> Нарушать ПДД, хамить, употреблять алкоголь, портить имущество, читерить и спорить со Смотрящими.</p>
+</div>
+
+<div class="card" id="register" style="border-color:#e6194b;">
+<h2>📝 Регистрация экипажа</h2>
+<form id="qForm">
+<label>Название машины / команды *</label>
+<input type="text" name="Команда" placeholder="Например: Бригада ЮЗАО" required>
+<label>Марка и модель авто *</label>
+<input type="text" name="Авто" placeholder="Например: BMW 5 Series" required>
+<label>ФИО капитана (Участник №1) *</label>
+<input type="text" name="Капитан" placeholder="Иванов Иван Иванович" required>
+<label>Telegram или телефон капитана *</label>
+<input type="text" name="Контакты" placeholder="@username или +7..." required>
+<div id="pBox">
+<label>Участник №2 — ФИО (обязательно) *</label>
+<input type="text" name="Участник_2" placeholder="ФИО напарника" required>
+</div>
+<button type="button" class="btn-add" id="addBtn">+ Добавить участника (до 5 чел.)</button>
+<p style="font-size:13px; margin-bottom:15px;"><input type="checkbox" required> Подтверждаю, что все участники подписаны на <a href="https://t.me" target="_blank">AUTO TOYS MEETS</a> *</p>
+<button type="submit" class="btn" id="sBtn">Заявить экипаж на квест</button>
+</form>
+<div id="okBox" style="display:none; text-align:center; padding:20px; color:#00e5ff;"><h3>✅ Заявка отправлена в штаб!</h3><p>Ждём вас на старте 25 декабря!</p></div>
+</div>
+</div>
+<script>
+let count = 2;
+document.getElementById('addBtn').onclick = function() {
+  if(count >= 5) return;
+  count++;
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.name = 'Участник_' + count; inp.placeholder = 'Участник №' + count + ' — ФИО';
+  document.getElementById('pBox').appendChild(inp);
+  if(count >= 5) this.style.display = 'none';
+};
+document.getElementById('qForm').onsubmit = async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('sBtn'); btn.disabled = true; btn.textContent = 'Отправка...';
+  const data = Object.fromEntries(new FormData(this));
+  data._subject = 'Заявка на автоквест: ' + data['Команда'];
+  data._template = 'table';
+  const res = await fetch('https://formsubmit.co', {
+    method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)
+  });
+  if(res.ok) { this.style.display = 'none'; document.getElementById('okBox').style.display = 'block'; }
+  else { alert('Ошибка. Проверьте активацию на почте.'); btn.disabled = false; btn.textContent = 'Заявить экипаж на квест'; }
+};
 </script>
 </body>
 </html>
