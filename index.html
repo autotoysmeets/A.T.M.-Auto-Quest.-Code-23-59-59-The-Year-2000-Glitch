@@ -30,7 +30,6 @@
             <p>📼 <strong>В городе сработал временной баг.</strong> Кто-то из теневых авторитетов решил, что эпоха 2000-х, кожанок и малиновых пиджаков должна длиться вечно... и разобрал Главные часы города.</p>
             <p>Время застыло на отметке: <strong>23:59:59</strong>. Новый год не наступит, пока механизм не соберут. Ваша задача — выяснить, кто за этим стоит, найти все детали и перезапустить время!</p>
         </div>
-        <a href="#register" class="btn-scroll">Зарегистрировать бригаду</a>
     </header>
     <section class="info-grid">
         <div class="info-card"><div class="info-label">Дата операции</div><div class="info-value">25 декабря 2026</div></div>
@@ -104,6 +103,35 @@
         </div>
     </section>
     <section id="register" class="form-wrapper">
+        <h2 class="form-title">Регистрация экипажа</h2>
+        <p class="form-desc">Все участники должны зарегистрироваться. Состав экипажа — от 2 до 5 человек (включая капитана).</p>
+        <form id="questForm">
+            <div class="section-divider">1. Автомобиль и название команды</div>
+            <div class="form-row">
+                <div class="form-group"><label>Название машины / команды <span class="req">*</span></label><input type="text" name="Название машины / команды" placeholder="Например: Бригада ЮЗАО" required></div>
+                <div class="form-group"><label>Марка и модель авто <span class="req">*</span></label><input type="text" name="Марка и модель авто" placeholder="Например: BMW 5 Series (E39)" required></div>
+            </div>
+            <div class="section-divider">2. Капитан команды (Участник №1)</div>
+            <div class="form-row">
+                <div class="form-group"><label>ФИО капитана <span class="req">*</span></label><input type="text" name="Капитан (Участник 1)" placeholder="Иванов Иван Иванович" required></div>
+                <div class="form-group"><label>Telegram или телефон капитана <span class="req">*</span></label><input type="text" name="Контакты капитана" placeholder="@username или +7 (999) 000-00-00" required></div>
+            </div>
+            <div class="section-divider">3. Состав банды (минимум 1 напарник, максимум 4)</div>
+            <div id="playersContainer"><div class="player-item"><input type="text" name="Участник 2" placeholder="Участник №2 — ФИО (обязательно)" required></div></div>
+            <button type="button" class="btn-add-player" id="addPlayerBtn">+ Добавить участника (осталось мест: 3)</button>
+            <div class="tg-confirm-box">
+                <input type="checkbox" id="tgSubCheck" name="Подписка на канал" value="Подтверждена" required>
+                <label for="tgSubCheck">Подтверждаю, что все участники экипажа подписаны на Telegram-канал <a href="https://t.me" target="_blank">AUTO TOYS MEETS</a> (обязательное условие участия) <span class="req">*</span></label>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">Заявить экипаж на квест</button>
+        </form>
+        <div class="success-box" id="successBox">
+            <h3 style="color: var(--cyan); margin-bottom: 10px; font-size: 22px;">Заявка принята в штаб!</h3>
+            <p id="summaryText" style="font-size: 15px; color: #e2dfec; margin-bottom: 16px;"></p>
+            <a href="https://t.me" target="_blank" class="tg-link">Перейти в Telegram-канал клуба ↗</a>
+        </div>
+    </section>
+            <section id="register" class="form-wrapper">
         <h2 class="form-title">Регистрация экипажа</h2>
         <p class="form-desc">Все участники должны зарегистрироваться. Состав экипажа — от 2 до 5 человек (включая капитана).</p>
         <form id="questForm">
