@@ -78,7 +78,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0}
 <div class="box" style="border-color:var(--red)">
 <h2>📝 Регистрация экипажа</h2>
 <p style="margin-bottom:12px;color:var(--muted)">Все участники должны зарегистрироваться (от 2 до 5 человек включая капитана).</p>
-<form id="qf">
+<form action="https://formsubmit.co" method="POST">
+<input type="hidden" name="_subject" value="Новая заявка на автоквест: Код 23:59:59">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
 <label>Название машины / команды *</label><input type="text" name="Команда" placeholder="Например: Бригада ЮЗАО" required>
 <label>Марка и модель авто *</label><input type="text" name="Авто" placeholder="Например: BMW 5 Series" required>
 <label>ФИО капитана (Участник №1) *</label><input type="text" name="Капитан" placeholder="Иванов Иван Иванович" required>
