@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO TOYS MEETS — Авто-квест «Код 23:59:59: Ошибка 2000-х»</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09080d;
+            --bg-card: #13111c;
+            --crimson: #e6194b; /* Малиновый пиджак */
+            --crimson-glow: rgba(230, 25, 75, 0.45);
+            --gold: #ffb800;    /* Цепи и кэш */
+            --silver: #d0d4e0;
+            --bronze: #cd7f32;
+            --cyan: #00e5ff;    /* Неон VHS */
+            --text-main: #ffffff;
+            --text-muted: #a8a4b8;
+            --border: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(230, 25, 75, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 60%, rgba(0, 229, 255, 0.08) 0%, transparent 45%);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top Bar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .club-brand {
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .club-brand span {
+            background: var(--crimson);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .tg-link {
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+
+        .tg-link:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 60px 0 50px;
+            text-align: center;
+        }
+
+        .vhs-clock {
+            font-family: 'Orbitron', sans-serif;
+            display: inline-block;
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 900;
+            color: var(--crimson);
+            background: rgba(230, 25, 75, 0.1);
+            border: 1px solid var(--crimson);
+            padding: 8px 24px;
+            border-radius: 10px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px var(--crimson-glow);
+            margin-bottom: 20px;
+            animation: glitchBlink 3s infinite;
+        }
+
+        @keyframes glitchBlink {
+            0%, 96%, 100% { opacity: 1; }
+            97% { opacity: 0.4; }
+            98% { opacity: 1; }
+            99% { opacity: 0.2; }
+        }
+
+        .quest-type {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5.5vw, 52px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .legend-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--crimson);
+            border-radius: 12px;
+            padding: 24px 28px;
+            max-width: 760px;
+            margin: 0 auto 32px;
+            text-align: left;
+            color: #e4e2ec;
+            font-size: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .legend-box p + p {
+            margin-top: 12px;
+        }
+
+        .btn-scroll {
+            display: inline-block;
+            background: var(--crimson);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 18px 40px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            box-shadow: 0 10px 30px var(--crimson-glow);
+            transition: 0.2s;
+        }
+
+        .btn-scroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(230, 25, 75, 0.65);
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin: 30px 0 50px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 19px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .info-value.highlight {
+            color: var(--gold);
+        }
+
+        /* Section Titles */
+        .block-section {
+            margin-bottom: 50px;
+        }
+
+        .block-title {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Dresscode & Timing */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 720px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+        }
+
+        .panel-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .timing-list {
+            list-style: none;
+        }
+
+        .timing-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            gap: 12px;
+        }
+
+        .timing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .timing-time {
+            font-weight: 800;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        .tg-notice {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .tg-notice a {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        /* Gear / Checklist Section */
+        .gear-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .gear-mandatory {
+            background: rgba(255, 184, 0, 0.1);
+            border-left: 4px solid var(--gold);
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .gear-mandatory span.label-top {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .gear-mandatory a {
+            color: var(--cyan);
+            text-decoration: underline;
+        }
+
+        .gear-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .gear-item {
+            background: #0d0b14;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e4e2ec;
+        }
+
+        .gear-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        /* Rules Cards */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .rule-card h4 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .rule-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Prizes Section */
+        .prizes-podium {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
