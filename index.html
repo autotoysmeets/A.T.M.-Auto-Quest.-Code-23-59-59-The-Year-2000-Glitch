@@ -78,7 +78,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0}
 <div class="box" style="border-color:var(--red)">
 <h2>📝 Регистрация экипажа</h2>
 <p style="margin-bottom:12px;color:var(--muted)">Все участники должны зарегистрироваться (от 2 до 5 человек включая капитана).</p>
-<form action="https:/autotoysmeets@gmail.com/formsubmit.co" method="POST">
+<form action="https://formsubmit.co/autotoysmeets@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Новая заявка на автоквест: Код 23:59:59">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
@@ -92,12 +92,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0}
 <div class="chk"><input type="checkbox" id="c1" name="Подписка" value="Да" required><label for="c1" style="margin:0;color:#fff">Подтверждаю, что все участники подписаны на Telegram-канал <a href="https://t.me/AutoToysMeets" target="_blank" style="color:var(--cyan)">AUTO TOYS MEETS</a> *</label></div>
 <button type="submit" class="btn" id="subB">Заявить экипаж на квест</button>
 </form>
-</div>
 <footer><p style="color:#fff;font-weight:700;margin-bottom:6px">Будьте хитрее, быстрее, дружнее — и тогда общак будет ваш! 🖤</p><p>AUTO TOYS MEETS | A.T.M · 25 декабря 2026</p></footer>
 </div>
 <script>
 let n=2;const pl=document.getElementById('pl'),ab=document.getElementById('addB');
 ab.onclick=()=>{if(n>=5)return;n++;const d=document.createElement('div');d.className='row';d.innerHTML=`<input type="text" name="Участник_${n}" placeholder="Участник №${n} — ФИО"><button type="button" class="del">✕</button>`;d.querySelector('.del').onclick=()=>{d.remove();n--;ab.style.display='block';ab.textContent=`+ Добавить участника (осталось мест: ${5-n})`};pl.appendChild(d);if(n>=5)ab.style.display='none';else ab.textContent=`+ Добавить участника (осталось мест: ${5-n})`};
 </script>
-</body>
 </html>
