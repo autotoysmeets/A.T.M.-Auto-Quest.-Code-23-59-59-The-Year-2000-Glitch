@@ -78,9 +78,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0}
 <div class="box" style="border-color:var(--red)">
 <h2>📝 Регистрация экипажа</h2>
 <p style="margin-bottom:12px;color:var(--muted)">Все участники должны зарегистрироваться (от 2 до 5 человек включая капитана).</p>
-<form action="https://web3forms.com" method="POST">
-<input type="hidden" name="access_key" value="1b4fe36a-6f50-40f8-a7a7-df639b7d98ef">
-<input type="hidden" name="subject" value="Новая заявка на автоквест: Код 23:59:59">
+<form id="questForm">
 <label>Название машины / команды *</label><input type="text" name="Команда" placeholder="Например: Бригада ЮЗАО" required>
 <label>Марка и модель авто *</label><input type="text" name="Авто" placeholder="Например: BMW 5 Series" required>
 <label>ФИО капитана (Участник №1) *</label><input type="text" name="Капитан" placeholder="Иванов Иван Иванович" required>
@@ -94,7 +92,90 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0}
 <footer><p style="color:#fff;font-weight:700;margin-bottom:6px">Будьте хитрее, быстрее, дружнее — и тогда общак будет ваш! 🖤</p><p>AUTO TOYS MEETS | A.T.M · 25 декабря 2026</p></footer>
 </div>
 <script>
-let n=2;const pl=document.getElementById('pl'),ab=document.getElementById('addB');
-ab.onclick=()=>{if(n>=5)return;n++;const d=document.createElement('div');d.className='row';d.innerHTML=`<input type="text" name="Участник_${n}" placeholder="Участник №${n} — ФИО"><button type="button" class="del">✕</button>`;d.querySelector('.del').onclick=()=>{d.remove();n--;ab.style.display='block';ab.textContent=`+ Добавить участника (осталось мест: ${5-n})`};pl.appendChild(d);if(n>=5)ab.style.display='none';else ab.textContent=`+ Добавить участника (осталось мест: ${5-n})`};
+  // Твои данные уже вшиты:
+  const BOT_TOKEN = '9127285211:AAG-j8bmgN0b4tIj74Mq17cWmINVetp4sUs';
+  const CHAT_ID = '-1005763157851';
+
+  // Логика кнопки добавления участников
+  let n = 2;
+  const pl = document.getElementById('pl');
+  const ab = document.getElementById('addB');
+
+  ab.onclick = () => {
+    if (n >= 5) return;
+    n++;
+    const d = document.createElement('div');
+    d.className = 'row';
+    d.innerHTML = `<input type="text" name="Участник_${n}" placeholder="Участник №${n} — ФИО"><button type="button" class="del">✕</button>`;
+    pl.appendChild(d);
+    d.querySelector('.del').onclick = () => {
+      d.remove();
+      n--;
+      ab.innerText = `+ Добавить участника (осталось мест: ${5 - n})`;
+    };
+    ab.innerText = `+ Добавить участника (осталось мест: ${5 - n})`;
+  };
+
+  // Отправка заявки в Telegram чат
+  const form = document.getElementById('questForm');
+  const subBtn = document.getElementById('subB');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    subBtn.disabled = true;
+    subBtn.innerText = 'Отправка... ⏳';
+
+    const formData = new FormData(form);
+
+    const team = formData.get('Команда') || 'Не указано';
+    const auto = formData.get('Авто') || 'Не указано';
+    const captain = formData.get('Капитан') || 'Не указано';
+    const contacts = formData.get('Контакты') || 'Не указано';
+
+    // Собираем всех членов экипажа
+    let members = [`1. 👑 ${captain} (Капитан)`];
+    if (formData.get('Участник_2')) members.push(`2. ${formData.get('Участник_2')}`);
+    if (formData.get('Участник_3')) members.push(`3. ${formData.get('Участник_3')}`);
+    if (formData.get('Участник_4')) members.push(`4. ${formData.get('Участник_4')}`);
+    if (formData.get('Участник_5')) members.push(`5. ${formData.get('Участник_5')}`);
+
+    const text = 
+`🔥 <b>НОВАЯ ЗАЯВКА НА АВТОКВЕСТ!</b> 🔥
+
+🏴‍☠️ <b>Команда:</b> ${team}
+🚗 <b>Автомобиль:</b> ${auto}
+📱 <b>Связь:</b> ${contacts}
+
+👥 <b>Состав экипажа:</b>
+${members.join('\n')}`;
+
+    try {
+      const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: text,
+          parse_mode: 'HTML'
+        })
+      });
+
+      if (response.ok) {
+        alert('✅ Заявка принята! Скоро свяжемся с капитаном в Telegram.');
+        form.reset();
+        pl.innerHTML = '';
+        n = 2;
+        ab.innerText = '+ Добавить участника (осталось мест: 3)';
+      } else {
+        alert('❌ Ошибка отправки. Убедитесь, что бот добавлен в чат оргов!');
+      }
+    } catch (err) {
+      alert('❌ Ошибка сети. Проверьте подключение к интернету.');
+    } finally {
+      subBtn.disabled = false;
+      subBtn.innerText = 'Заявить экипаж на квест';
+    }
+  });
 </script>
 </html>
